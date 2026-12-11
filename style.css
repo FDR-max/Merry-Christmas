@@ -12,6 +12,15 @@ p{
     font-size: 35px;
 }
 
+ {
+    text-align: center;
+    font-family: Arial;
+    background-image: url("Athena In A Christmas Hat.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 button{
     padding:10px 20px;
     font-size:20px;
