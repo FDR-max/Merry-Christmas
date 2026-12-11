@@ -105,29 +105,27 @@
             : filler[(rowIndex * word.length + columnIndex) % filler.length]
         ).join("")
       );
-      let selected = "";
+      const selected = new Set();
       content.innerHTML = `<div class="word-grid" aria-label="Letter grid">${rows.flatMap((row, rowIndex) =>
         [...row.slice(0, 12).padEnd(12, "X")].map((letter, columnIndex) =>
           `<button class="word-cell" type="button" aria-pressed="false" aria-label="Row ${rowIndex + 1}, column ${columnIndex + 1}, ${letter}">${letter}</button>`
         )).join("")}</div><div class="puzzle-controls"><button class="puzzle-button" type="button" data-check>Check word</button><button class="puzzle-option" type="button" data-clear>Clear selection</button></div>`;
       const cells = [...content.querySelectorAll(".word-cell")];
+      const targetCells = new Set(cells.filter((_, index) =>
+        Math.floor(index / 12) === index % 12));
       cells.forEach((cell) => cell.addEventListener("click", () => {
         const pressed = cell.getAttribute("aria-pressed") === "true";
         cell.setAttribute("aria-pressed", String(!pressed));
-        if (pressed) {
-          selected = "";
-          cells.forEach((item) => item.setAttribute("aria-pressed", "false"));
-        } else {
-          selected += cell.textContent;
-        }
+        if (pressed) selected.delete(cell);
+        else selected.add(cell);
       }));
       content.querySelector("[data-clear]").addEventListener("click", () => {
-        selected = "";
+        selected.clear();
         cells.forEach((cell) => cell.setAttribute("aria-pressed", "false"));
         feedback.textContent = "";
       });
       content.querySelector("[data-check]").addEventListener("click", () =>
-        report(selected === word, "You found CALLINGBIRDS!"));
+        report(selected.size === targetCells.size && [...selected].every((cell) => targetCells.has(cell)), "You found CALLINGBIRDS!"));
       break;
     }
 
