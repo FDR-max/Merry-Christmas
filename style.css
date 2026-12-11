@@ -165,6 +165,7 @@ button {
       box-shadow: 0 5px 14px rgb(26 53 40 / 8%);
       cursor: pointer;
       font: inherit;
+      text-decoration: none;
       transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
     }
 
@@ -354,6 +355,104 @@ button {
     .day-wish h2 { margin: 0 0 7px; color: var(--forest); }
     .day-wish p { margin: 0; color: #4a5d50; font: 1rem/1.55 Arial, sans-serif; }
 
+    .puzzle-day-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 90%;
+      font-size: clamp(2.6rem, 8vw, 4.5rem);
+      line-height: 1.4;
+      text-align: center;
+      transform: translate(-50%, -50%);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .puzzle-panel {
+      margin-top: 24px;
+      padding: clamp(22px, 5vw, 40px);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      background: rgb(255 250 240 / 96%);
+      box-shadow: 0 10px 24px rgb(26 53 40 / 10%);
+    }
+
+    .puzzle-panel h2 { margin: 0 0 10px; color: var(--forest); font-size: clamp(1.5rem, 4vw, 2rem); }
+    .puzzle-prompt { margin: 0 0 18px; color: #4a5d50; font: 1rem/1.55 Arial, sans-serif; }
+    .puzzle-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .puzzle-controls input, .puzzle-controls select, .puzzle-input {
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #87978a;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem Arial, sans-serif;
+    }
+
+    .puzzle-controls input, .puzzle-input { flex: 1 1 220px; }
+    .puzzle-button, .puzzle-option, .memory-card, .word-cell, .order-option {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid rgb(18 61 50 / 24%);
+      border-radius: 9px;
+      color: var(--forest);
+      background: #fff;
+      cursor: pointer;
+      font: 700 1rem Arial, sans-serif;
+      transition: background-color 140ms ease, transform 140ms ease, border-color 140ms ease;
+    }
+
+    .puzzle-button { border-color: var(--forest); color: #fff; background: var(--forest); }
+    .puzzle-button:hover, .puzzle-option:hover, .memory-card:hover, .order-option:hover { transform: translateY(-2px); }
+    .puzzle-button:hover { background: var(--pine); }
+    .puzzle-button:disabled, .order-option:disabled { opacity: 0.6; cursor: default; transform: none; }
+    .puzzle-button:focus-visible, .puzzle-option:focus-visible, .memory-card:focus-visible, .word-cell:focus-visible, .order-option:focus-visible, .puzzle-controls input:focus-visible, .puzzle-controls select:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .puzzle-feedback { min-height: 1.5em; margin: 16px 0 0; color: var(--forest); font: 700 1rem/1.5 Arial, sans-serif; }
+    .scramble-word { margin: 0 0 18px; color: var(--berry); font: 700 clamp(1.2rem, 4vw, 1.7rem)/1.4 Arial, sans-serif; letter-spacing: 0.18em; overflow-wrap: anywhere; }
+    .puzzle-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .puzzle-option[aria-pressed="true"], .order-option[aria-pressed="true"] { border-color: var(--berry); background: #f9e9e6; }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(28px, 1fr));
+      max-width: 700px;
+      gap: 5px;
+      margin: 20px auto;
+    }
+
+    .word-cell { min-width: 0; padding: 5px; font-size: 0.9rem; }
+    .word-cell[aria-pressed="true"] { color: #fff; background: var(--pine); }
+    .memory-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .memory-card { min-height: 86px; font-size: 1.5rem; }
+    .memory-card.is-matched { border-color: var(--pine); background: #e3eddf; cursor: default; }
+    .order-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .order-list span { padding: 9px 13px; border-radius: 8px; background: #e8efe3; color: var(--forest); font: 700 0.95rem Arial, sans-serif; }
+    .match-list { display: grid; gap: 12px; }
+    .match-row { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(150px, 1fr); align-items: center; gap: 12px; color: var(--forest); font: 700 1rem Arial, sans-serif; }
+    .crossword-clues { display: grid; gap: 6px; margin-bottom: 18px; color: var(--ink); font: 0.95rem/1.4 Arial, sans-serif; }
+    .crossword-clues p { margin: 0; color: inherit; font: inherit; }
+    .crossword-grid { display: grid; grid-template-columns: repeat(5, 44px); gap: 3px; margin: 18px 0; }
+    .crossword-cell, .crossword-empty { width: 44px; height: 44px; }
+    .crossword-cell { border: 1px solid var(--forest); border-radius: 4px; background: #fff; color: var(--forest); font: 700 1.15rem Arial, sans-serif; text-align: center; text-transform: uppercase; }
+    .crossword-empty { background: var(--forest); }
+    .rebus { display: flex; align-items: center; gap: 14px; margin: 18px 0; color: var(--berry); font-size: 2.5rem; }
+    .rebus span:first-child { font: 700 2.2rem Arial, sans-serif; }
+    .cloze-list { display: grid; gap: 12px; max-width: 500px; }
+
     @media (max-width: 700px) {
       .page { padding: 32px 16px 44px; }
       .hero { gap: 18px; }
@@ -363,6 +462,8 @@ button {
       .day-feature { grid-template-columns: 1fr; text-align: center; }
       .day-feature-copy { text-align: left; }
       .day-feature-art { width: min(280px, 100%); }
+      .word-grid { grid-template-columns: repeat(12, minmax(22px, 1fr)); gap: 3px; }
+      .word-cell { min-height: 38px; font-size: 0.78rem; }
     }
 
     @media (max-width: 460px) {
@@ -374,6 +475,8 @@ button {
       .epiphany-card { gap: 12px; padding: 16px; }
       .epiphany-icon { font-size: 2.6rem; }
       .day-details { padding: 17px; }
+      .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .match-row, .crossword-clue { grid-template-columns: 1fr; gap: 6px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

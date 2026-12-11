@@ -65,19 +65,10 @@
     const copy = document.getElementById("detail-copy");
 
     days.slice(0, 12).forEach((day, index) => {
-      const button = index === 0
-        ? document.createElement("a")
-        : document.createElement("button");
-      if (index === 0) {
-        button.href = "Day1.html";
-        button.setAttribute("aria-label", "Open Day 1: A Partridge in a Pear Tree");
-      } else {
-        button.type = "button";
-      }
+      const button = document.createElement("a");
+      button.href = `Day${index + 1}.html`;
       button.className = "day-card";
       button.dataset.day = String(index);
-      button.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-controls", "day-details");
 
       const number = document.createElement("span");
       number.className = "day-number";
@@ -96,7 +87,7 @@
       grid.append(button);
     });
 
-    document.querySelectorAll(".day-card").forEach((button) => {
+    document.querySelectorAll("button.day-card").forEach((button) => {
       button.addEventListener("click", () => {
         const day = days[Number(button.dataset.day)];
         document.querySelectorAll(".day-card").forEach((card) => {

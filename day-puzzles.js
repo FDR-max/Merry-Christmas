@@ -1,0 +1,229 @@
+(() => {
+  const match = window.location.pathname.match(/Day(\d+)\.html$/i);
+  const day = match ? Number(match[1]) : 0;
+  const content = document.getElementById("puzzle-content");
+  const feedback = document.getElementById("puzzle-feedback");
+  if (!content || !feedback || day < 1 || day > 12) return;
+
+  const answerForm = (placeholder, check) => {
+    content.innerHTML = `
+      <form class="puzzle-controls">
+        <label class="sr-only" for="puzzle-answer">Your answer</label>
+        <input id="puzzle-answer" autocomplete="off" placeholder="${placeholder}" required>
+        <button class="puzzle-button" type="submit">Check answer</button>
+      </form>`;
+    content.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      check(content.querySelector("input").value);
+    });
+  };
+
+  const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const report = (correct, success, retry = "Not quite - give it another try.") => {
+    feedback.textContent = correct ? success : retry;
+  };
+  const answer = (value, expected, success, accepted = []) => {
+    const guess = normalize(value);
+    report([expected, ...accepted].some((item) => normalize(item) === guess), success);
+  };
+
+  switch (day) {
+    case 1:
+      answerForm("What am I?", (value) =>
+        answer(value, "partridge", "That's right! You solved the partridge riddle."));
+      break;
+
+    case 2:
+      answerForm("Type the two-word gift", (value) =>
+        answer(value, "turtle doves", "Lovely unscrambling - the gift is two turtle doves."));
+      break;
+
+    case 3: {
+      const options = ["Three French hens", "Four calling birds", "Two turtle doves"];
+      content.innerHTML = `<div class="puzzle-options">${options.map((option) =>
+        `<button class="puzzle-option" type="button">${option}</button>`).join("")}</div>`;
+      content.querySelectorAll(".puzzle-option").forEach((button) => {
+        button.addEventListener("click", () => {
+          report(button.textContent === options[0], "Correct! Three French hens are the third day's gift.");
+        });
+      });
+      break;
+    }
+
+    case 4: {
+      const word = "CALLINGBIRDS";
+      const rows = [
+        word, "TREEPEARMERRY", "FOURBIRDSNEST", "WINTERSONGDAY",
+        "HOLLYBELLSTAR", "CARDINALSNOW", "FEATHERBRANCH", "CHRISTMASJOY"
+      ];
+      let selected = "";
+      content.innerHTML = `<div class="word-grid" aria-label="Letter grid">${rows.flatMap((row, rowIndex) =>
+        [...row.slice(0, 12).padEnd(12, "X")].map((letter, columnIndex) =>
+          `<button class="word-cell" type="button" aria-pressed="false" aria-label="Row ${rowIndex + 1}, column ${columnIndex + 1}, ${letter}">${letter}</button>`
+        )).join("")}</div><div class="puzzle-controls"><button class="puzzle-button" type="button" data-check>Check word</button><button class="puzzle-option" type="button" data-clear>Clear selection</button></div>`;
+      const cells = [...content.querySelectorAll(".word-cell")];
+      cells.forEach((cell) => cell.addEventListener("click", () => {
+        const pressed = cell.getAttribute("aria-pressed") === "true";
+        cell.setAttribute("aria-pressed", String(!pressed));
+        if (pressed) {
+          selected = "";
+          cells.forEach((item) => item.setAttribute("aria-pressed", "false"));
+        } else {
+          selected += cell.textContent;
+        }
+      }));
+      content.querySelector("[data-clear]").addEventListener("click", () => {
+        selected = "";
+        cells.forEach((cell) => cell.setAttribute("aria-pressed", "false"));
+        feedback.textContent = "";
+      });
+      content.querySelector("[data-check]").addEventListener("click", () =>
+        report(selected === word, "You found CALLINGBIRDS!"));
+      break;
+    }
+
+    case 5: {
+      const pairs = [["💍", "ring"], ["⭐", "star"], ["🎁", "gift"], ["🔔", "bell"]];
+      const cards = [...pairs, ...pairs].map(([icon, pair], index) => ({ icon, pair, index }));
+      let first = null;
+      let locked = false;
+      let found = 0;
+      content.innerHTML = `<div class="memory-grid">${cards.map((card, index) =>
+        `<button class="memory-card" type="button" data-pair="${card.pair}" aria-label="Hidden card ${index + 1}">?</button>`
+      ).join("")}</div>`;
+      const buttons = [...content.querySelectorAll(".memory-card")];
+      buttons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+          if (locked || button.classList.contains("is-matched") || button.textContent !== "?") return;
+          button.textContent = cards[index].icon;
+          button.setAttribute("aria-label", cards[index].pair);
+          if (!first) {
+            first = button;
+            return;
+          }
+          if (first.dataset.pair === button.dataset.pair) {
+            first.classList.add("is-matched");
+            button.classList.add("is-matched");
+            found += 1;
+            first = null;
+            if (found === pairs.length) feedback.textContent = "All four pairs found - the rings are sparkling!";
+          } else {
+            locked = true;
+            const previous = first;
+            first = null;
+            window.setTimeout(() => {
+              [previous, button].forEach((card) => {
+                card.textContent = "?";
+                card.setAttribute("aria-label", "Hidden card");
+              });
+              locked = false;
+            }, 750);
+          }
+        });
+      });
+      break;
+    }
+
+    case 6:
+      answerForm("Decode the message", (value) =>
+        answer(value, "six geese a laying", "Decoded! Six geese a-laying."));
+      break;
+
+    case 7: {
+      const steps = ["Swan", "Egg", "Hatchling"];
+      const order = [];
+      content.innerHTML = `<div class="puzzle-options">${steps.map((step) =>
+        `<button class="order-option" type="button" data-step="${step}">${step}</button>`
+      ).join("")}</div><div class="order-list" aria-live="polite" aria-label="Your chosen order"></div><div class="puzzle-controls"><button class="puzzle-button" type="button" data-check>Check order</button><button class="puzzle-option" type="button" data-reset>Start over</button></div>`;
+      const orderDisplay = content.querySelector(".order-list");
+      const updateOrder = () => {
+        orderDisplay.replaceChildren(...order.map((step, index) => {
+          const item = document.createElement("span");
+          item.textContent = `${index + 1}. ${step}`;
+          return item;
+        }));
+      };
+      content.querySelectorAll("[data-step]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!order.includes(button.dataset.step)) {
+            order.push(button.dataset.step);
+            button.disabled = true;
+            updateOrder();
+          }
+        });
+      });
+      content.querySelector("[data-reset]").addEventListener("click", () => {
+        order.length = 0;
+        content.querySelectorAll("[data-step]").forEach((button) => { button.disabled = false; });
+        updateOrder();
+        feedback.textContent = "";
+      });
+      content.querySelector("[data-check]").addEventListener("click", () =>
+        report(order.join(",") === "Egg,Hatchling,Swan", "Perfect order: egg, hatchling, then swan."));
+      break;
+    }
+
+    case 8: {
+      const matches = [
+        ["Milk", "Cow"], ["Egg", "Hen"], ["Feather", "Goose"], ["Honey", "Bee"]
+      ];
+      const choices = ["Cow", "Hen", "Goose", "Bee"];
+      content.innerHTML = `<div class="match-list">${matches.map(([gift], index) =>
+        `<label class="match-row"><span>${gift}</span><select data-match="${index}" aria-label="Match ${gift}"><option value="">Choose a match</option>${choices.map((choice) => `<option>${choice}</option>`).join("")}</select></label>`
+      ).join("")}</div><div class="puzzle-controls"><button class="puzzle-button" type="button" data-check>Check matches</button></div>`;
+      content.querySelector("[data-check]").addEventListener("click", () => {
+        const correct = [...content.querySelectorAll("[data-match]")].every((select, index) =>
+          select.value === matches[index][1]);
+        report(correct, "All matched! Milk, eggs, feathers, and honey are in the right place.");
+      });
+      break;
+    }
+
+    case 9: {
+      const entries = [
+        { word: "SWAY", cells: [[0, 1], [1, 1], [2, 1], [3, 1]] },
+        { word: "WALTZ", cells: [[2, 0], [2, 1], [2, 2], [2, 3], [2, 4]] }
+      ];
+      const letters = new Map();
+      entries.forEach(({ word, cells }) => cells.forEach(([row, column], index) =>
+        letters.set(`${row}-${column}`, word[index])));
+      content.innerHTML = `<div class="crossword-clues"><p><strong>1 Down:</strong> Move gently from side to side to music.</p><p><strong>2 Across:</strong> A smooth ballroom dance.</p></div><div class="crossword-grid" role="group" aria-label="Mini dance crossword">${Array.from({ length: 25 }, (_, index) => {
+        const row = Math.floor(index / 5);
+        const column = index % 5;
+        const key = `${row}-${column}`;
+        return letters.has(key)
+          ? `<input class="crossword-cell" data-letter="${letters.get(key)}" maxlength="1" autocomplete="off" aria-label="Row ${row + 1}, column ${column + 1}">`
+          : `<span class="crossword-empty" aria-hidden="true"></span>`;
+      }).join("")}</div><div class="puzzle-controls"><button class="puzzle-button" type="button" data-check>Check crossword</button></div>`;
+      content.querySelector("[data-check]").addEventListener("click", () => {
+        const correct = [...content.querySelectorAll("[data-letter]")].every((input) =>
+          normalize(input.value) === normalize(input.dataset.letter));
+        report(correct, "Crossword complete - the dancers are ready to celebrate!");
+      });
+      break;
+    }
+
+    case 10:
+      answerForm("Number of leaps", (value) =>
+        report(Number(value) === 20, "That's 20 leaps altogether."));
+      break;
+
+    case 11:
+      answerForm("What is the gift?", (value) =>
+        answer(value, "eleven pipers piping", "Exactly - eleven pipers piping."));
+      break;
+
+    case 12: {
+      const answers = ["drummers drumming", "pipers piping", "lords leaping"];
+      content.innerHTML = `<div class="cloze-list">${answers.map((_, index) =>
+        `<label class="puzzle-controls"><span>${12 - index}.</span><input data-gap="${index}" autocomplete="off" placeholder="Complete this gift" aria-label="Gift ${12 - index}"></label>`
+      ).join("")}</div><div class="puzzle-controls"><button class="puzzle-button" type="button" data-check>Finish the verse</button></div>`;
+      content.querySelector("[data-check]").addEventListener("click", () => {
+        const correct = [...content.querySelectorAll("[data-gap]")].every((input, index) =>
+          normalize(input.value) === normalize(answers[index]));
+        report(correct, "You completed the final verse - what a joyful finale!");
+      });
+      break;
+    }
+  }
+})();
