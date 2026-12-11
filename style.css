@@ -34,7 +34,8 @@ h1 {
 }
 
 p {
-    color: #fff;
+    color: rgb(145, 7, 19)
+
     text-shadow: 1px 1px 3px #000;
     font-size: 35px;
     text-align: left;
