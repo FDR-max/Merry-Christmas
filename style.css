@@ -11,10 +11,12 @@ body {
 
 h1 {
     color: rgb(16, 139, 0);
+    text-align: left;
 }
 
 p {
     font-size: 35px;
+    text-align: left;
     color: black;
 }
 
