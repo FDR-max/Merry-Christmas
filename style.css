@@ -17,11 +17,12 @@ h1 {
 
 .christmas-button {
     display: inline-block;
-    padding: 10px 20px;
+    padding: 14px 26px; /* was 10px 20px */
     background-color: #fff;
     color: #880a0a;
     text-decoration: none;
     border-radius: 6px;
+    font-size: 18px;
 }
 
 .crossword-button {
