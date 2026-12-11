@@ -19,8 +19,53 @@
   };
 
   const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  let celebrationShown = false;
+  const showCelebration = () => {
+    if (celebrationShown) return;
+    celebrationShown = true;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      .victory-dialog {
+        width: min(420px, calc(100% - 32px));
+        padding: 28px;
+        border: 2px solid var(--gold);
+        border-radius: 24px;
+        color: var(--ink);
+        background: var(--cream);
+        box-shadow: 0 18px 48px rgb(18 61 50 / 30%);
+        text-align: center;
+      }
+      .victory-dialog::backdrop { background: rgb(18 35 27 / 62%); }
+      .victory-dialog h2 { margin: 0 0 8px; color: var(--forest); font-size: 1.8rem; }
+      .victory-dialog p { margin: 0 0 20px; color: #4a5d50; font: 1rem/1.5 Arial, sans-serif; text-align: center; text-shadow: none; }
+      .victory-fireworks { display: flex; min-height: 82px; align-items: center; justify-content: center; gap: 14px; font-size: 2.5rem; }
+      .victory-fireworks span { animation: victory-burst 1.1s ease-in-out 2 both; }
+      .victory-fireworks span:nth-child(2) { animation-delay: 160ms; }
+      .victory-fireworks span:nth-child(3) { animation-delay: 320ms; }
+      @keyframes victory-burst {
+        0% { opacity: 0; transform: translateY(12px) scale(0.35) rotate(-18deg); }
+        55% { opacity: 1; transform: translateY(-8px) scale(1.2) rotate(10deg); }
+        100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .victory-fireworks span { animation: none; }
+      }
+    `;
+    document.head.append(style);
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "victory-dialog";
+    dialog.setAttribute("aria-labelledby", "victory-title");
+    dialog.innerHTML = `<div class="victory-fireworks" aria-hidden="true"><span>🎆</span><span>✨</span><span>🎇</span></div><h2 id="victory-title">Day ${day} solved!</h2><p>Wonderful work! Enjoy your fireworks.</p><button class="puzzle-button" type="button">Keep going</button>`;
+    dialog.querySelector("button").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => dialog.remove(), { once: true });
+    document.body.append(dialog);
+    dialog.showModal();
+  };
   const report = (correct, success, retry = "Not quite - give it another try.") => {
     feedback.textContent = correct ? success : retry;
+    if (correct) showCelebration();
   };
   const answer = (value, expected, success, accepted = []) => {
     const guess = normalize(value);
@@ -116,7 +161,7 @@
             button.classList.add("is-matched");
             found += 1;
             first = null;
-            if (found === pairs.length) feedback.textContent = "All four pairs found - the rings are sparkling!";
+            if (found === pairs.length) report(true, "All four pairs found - the rings are sparkling!");
           } else {
             locked = true;
             const previous = first;
