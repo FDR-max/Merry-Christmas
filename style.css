@@ -1,0 +1,14 @@
+body{
+    text-align:center;
+    font-family:Arial;
+    background-color:rgb(136, 10, 10);
+}
+
+h1{
+    color:rgb(16, 139, 0);
+}
+
+button{
+    padding:10px 20px;
+    font-size:20px;
+}
