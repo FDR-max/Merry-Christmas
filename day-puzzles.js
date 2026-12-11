@@ -52,10 +52,13 @@
 
     case 4: {
       const word = "CALLINGBIRDS";
-      const rows = [
-        word, "TREEPEARMERRY", "FOURBIRDSNEST", "WINTERSONGDAY",
-        "HOLLYBELLSTAR", "CARDINALSNOW", "FEATHERBRANCH", "CHRISTMASJOY"
-      ];
+      const filler = "PINEHOLLYSTAR";
+      const rows = Array.from({ length: word.length }, (_, rowIndex) =>
+        Array.from({ length: word.length }, (_, columnIndex) =>
+          columnIndex === rowIndex
+            ? word[rowIndex]
+            : filler[(rowIndex * word.length + columnIndex) % filler.length]
+        ).join(""));
       let selected = "";
       content.innerHTML = `<div class="word-grid" aria-label="Letter grid">${rows.flatMap((row, rowIndex) =>
         [...row.slice(0, 12).padEnd(12, "X")].map((letter, columnIndex) =>
