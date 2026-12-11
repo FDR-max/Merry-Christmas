@@ -58,7 +58,8 @@
           columnIndex === rowIndex
             ? word[rowIndex]
             : filler[(rowIndex * word.length + columnIndex) % filler.length]
-        ).join(""));
+        ).join("")
+      );
       let selected = "";
       content.innerHTML = `<div class="word-grid" aria-label="Letter grid">${rows.flatMap((row, rowIndex) =>
         [...row.slice(0, 12).padEnd(12, "X")].map((letter, columnIndex) =>
@@ -87,7 +88,13 @@
 
     case 5: {
       const pairs = [["💍", "ring"], ["⭐", "star"], ["🎁", "gift"], ["🔔", "bell"]];
-      const cards = [...pairs, ...pairs].map(([icon, pair], index) => ({ icon, pair, index }));
+      const shuffledPairs = [...pairs];
+      for (let index = shuffledPairs.length - 1; index > 0; index--) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffledPairs[index], shuffledPairs[swapIndex]] = [shuffledPairs[swapIndex], shuffledPairs[index]];
+      }
+      const cards = [...shuffledPairs, ...shuffledPairs.slice(1), shuffledPairs[0]]
+        .map(([icon, pair]) => ({ icon, pair }));
       let first = null;
       let locked = false;
       let found = 0;
