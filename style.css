@@ -14,6 +14,15 @@ h1 {
     text-align: center;
 }
 
+.12DaysChristmas-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #fff;
+    color: #880a0a;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
 .crossword-button {
     display: inline-block;
     padding: 10px 20px;
