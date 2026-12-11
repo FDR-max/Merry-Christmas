@@ -12,6 +12,7 @@ body {
 h1 {
     color: rgb(145, 7, 19);
     text-align: center;
+    font-size: 50px;
 }
 
 .christmas-button {
