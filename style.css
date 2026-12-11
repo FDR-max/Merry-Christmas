@@ -1,28 +1,24 @@
-body{
-    text-align:center;
-    font-family:Arial;
-    background-color:rgb(136, 10, 10);
-
- text-align: center;
-    font-family: Arial;
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: rgb(136, 10, 10);
     background-image: url("Athena In A Christmas Hat.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-}
-.h+p-section
-{
-h1{
-    color:rgb(16, 139, 0);
+    background-attachment: fixed;
 }
 
-p{
+h1 {
+    color: rgb(16, 139, 0);
+}
+
+p {
     font-size: 35px;
+    color: black;
 }
-}
- 
-button{
-    padding:10px 20px;
-    font-size:20px;
+
+button {
+    padding: 10px 20px;
+    font-size: 20px;
 }
