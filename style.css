@@ -12,7 +12,8 @@ p{
     font-size: 35px;
 }
 
- {
+ <div class="image-section">
+{
     text-align: center;
     font-family: Arial;
     background-image: url("Athena In A Christmas Hat.jpg");
@@ -20,6 +21,7 @@ p{
     background-position: center;
     background-repeat: no-repeat;
 }
+</div>
 
 button{
     padding:10px 20px;
