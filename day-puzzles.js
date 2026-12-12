@@ -33,6 +33,21 @@
     "Eleven pipers piping a tune for your clever solve!",
     "The final verse is complete - what a joyful Christmas finale!"
   ];
+  // Edit these lines to customize the second popup message for each day.
+  const celebrationExtraMessages = [
+    "May your Christmas be full of little joys!",
+    "Wishing you a day filled with love and kindness!",
+    "Keep sharing your lovely Christmas cheer!",
+    "May your day be bright with song and laughter!",
+    "Here's to happy memories made together!",
+    "Hope something wonderful makes you smile today!",
+    "Wishing you a peaceful and hopeful day!",
+    "May the new year bring you many good things!",
+    "Enjoy a cozy moment and a festive treat!",
+    "Stay warm and keep the Christmas spirit glowing!",
+    "May a little kindness make someone's day!",
+    "Wishing you a bright and beautiful Epiphany!"
+  ];
   let celebrationShown = false;
   const showCelebration = () => {
     if (celebrationShown) return;
@@ -52,7 +67,8 @@
       }
       .victory-dialog::backdrop { background: rgb(18 35 27 / 62%); }
       .victory-dialog h2 { margin: 0 0 8px; color: var(--forest); font-size: 1.8rem; }
-      .victory-dialog p { margin: 0 0 20px; color: #4a5d50; font: 1rem/1.5 Arial, sans-serif; text-align: center; text-shadow: none; }
+      .victory-dialog p { margin: 0 0 12px; color: #4a5d50; font: 1rem/1.5 Arial, sans-serif; text-align: center; text-shadow: none; }
+      .victory-dialog .victory-extra-message { margin-bottom: 20px; font-style: italic; }
       .victory-fireworks { display: flex; min-height: 82px; align-items: center; justify-content: center; gap: 14px; font-size: 2.5rem; }
       .victory-fireworks span { animation: victory-burst 1.1s ease-in-out 2 both; }
       .victory-fireworks span:nth-child(2) { animation-delay: 160ms; }
@@ -71,7 +87,7 @@
     const dialog = document.createElement("dialog");
     dialog.className = "victory-dialog";
     dialog.setAttribute("aria-labelledby", "victory-title");
-    dialog.innerHTML = `<div class="victory-fireworks" aria-hidden="true"><span>🎆</span><span>✨</span><span>🎇</span></div><h2 id="victory-title">Day ${day} solved!</h2><p>${celebrationMessages[day - 1]}</p><button class="puzzle-button" type="button">Keep going</button>`;
+    dialog.innerHTML = `<div class="victory-fireworks" aria-hidden="true"><span>🎆</span><span>✨</span><span>🎇</span></div><h2 id="victory-title">Day ${day} solved!</h2><p>${celebrationMessages[day - 1]}</p><p class="victory-extra-message">${celebrationExtraMessages[day - 1]}</p><button class="puzzle-button" type="button">Keep going</button>`;
     dialog.querySelector("button").addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => dialog.remove(), { once: true });
     document.body.append(dialog);
