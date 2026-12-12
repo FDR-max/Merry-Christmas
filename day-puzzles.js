@@ -19,6 +19,20 @@
   };
 
   const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const celebrationMessages = [
+    "You found the partridge - may this first little victory start your Christmas with joy!",
+    "Two turtle doves, one clever solver - beautifully done!",
+    "Three French hens are cheering for you - what a lovely solve!",
+    "Calling birds found! Let your success ring out.",
+    "All the pairs are together - your memory is a gift!",
+    "Six geese a-laying, and one puzzle expertly solved!",
+    "Your swan, egg, and hatchling are in perfect order - wonderful work!",
+    "Every match is made - what a naturally good solve!",
+    "The dancers are ready to celebrate your crossword triumph!",
+    "Twenty leaps and one brilliant answer - hooray!",
+    "Eleven pipers piping a tune for your clever solve!",
+    "The final verse is complete - what a joyful Christmas finale!"
+  ];
   let celebrationShown = false;
   const showCelebration = () => {
     if (celebrationShown) return;
@@ -57,7 +71,7 @@
     const dialog = document.createElement("dialog");
     dialog.className = "victory-dialog";
     dialog.setAttribute("aria-labelledby", "victory-title");
-    dialog.innerHTML = `<div class="victory-fireworks" aria-hidden="true"><span>🎆</span><span>✨</span><span>🎇</span></div><h2 id="victory-title">Day ${day} solved!</h2><p>Wonderful work! Enjoy your fireworks.</p><button class="puzzle-button" type="button">Keep going</button>`;
+    dialog.innerHTML = `<div class="victory-fireworks" aria-hidden="true"><span>🎆</span><span>✨</span><span>🎇</span></div><h2 id="victory-title">Day ${day} solved!</h2><p>${celebrationMessages[day - 1]}</p><button class="puzzle-button" type="button">Keep going</button>`;
     dialog.querySelector("button").addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => dialog.remove(), { once: true });
     document.body.append(dialog);
