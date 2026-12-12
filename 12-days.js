@@ -17,6 +17,8 @@ const days = [
 const grid = document.getElementById("days-grid");
 const title = document.getElementById("detail-title");
 const copy = document.getElementById("detail-copy");
+const rewardList = document.getElementById("reward-list");
+const rewardsButton = document.getElementById("rewards-button");
 
 days.slice(0, 12).forEach((day, index) => {
   const button = document.createElement("a");
@@ -41,13 +43,46 @@ days.slice(0, 12).forEach((day, index) => {
   grid.append(button);
 });
 
-document.querySelectorAll("button.day-card").forEach((button) => {
+document.querySelectorAll("button.day-card[data-day]").forEach((button) => {
   button.addEventListener("click", () => {
     const day = days[Number(button.dataset.day)];
     document.querySelectorAll(".day-card").forEach((card) => {
       card.setAttribute("aria-pressed", String(card === button));
     });
+    rewardList.hidden = true;
     title.textContent = `Day ${Number(button.dataset.day) + 1}: ${day.name}`;
     copy.textContent = `${day.date} — ${day.note}`;
   });
+});
+
+rewardsButton.addEventListener("click", () => {
+  document.querySelectorAll(".day-card").forEach((card) => {
+    card.setAttribute("aria-pressed", String(card === rewardsButton));
+  });
+  title.textContent = "Your Christmas rewards";
+  copy.textContent = "Solve a day's puzzle to reveal its reward here.";
+  rewardList.replaceChildren();
+
+  for (let index = 0; index < 12; index += 1) {
+    const item = document.createElement("li");
+    const dayLabel = document.createElement("strong");
+    dayLabel.textContent = `Day ${index + 1}: `;
+    item.append(dayLabel);
+
+    try {
+      const unlocked = window.localStorage.getItem(`merry-christmas-puzzle-reward-${index + 1}`) === "true";
+      item.append(document.createTextNode(unlocked
+        ? window.christmasRewards[index]
+        : `Solve Day ${index + 1}'s puzzle to reveal your reward.`));
+    } catch (error) {
+      console.error("Unable to read saved puzzle rewards.", error);
+      copy.textContent = "This browser couldn't access saved rewards. Try enabling site storage to view unlocked rewards.";
+      rewardList.hidden = true;
+      return;
+    }
+
+    rewardList.append(item);
+  }
+
+  rewardList.hidden = false;
 });

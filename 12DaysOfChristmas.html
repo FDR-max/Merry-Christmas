@@ -39,23 +39,35 @@
         <div class="days-grid" id="days-grid" aria-label="The twelve days of Christmas"></div>
       </section>
 
-      <button class="day-card epiphany-card" type="button" data-day="12" aria-pressed="false" aria-controls="day-details">
-        <span class="epiphany-icon" aria-hidden="true">🌟</span>
-        <span class="epiphany-copy">
-          <span class="day-number">Day 13 · January 6</span>
-          <span class="epiphany-title">Epiphany</span>
-          <span class="epiphany-subtitle">The Three Kings arrive — a shining Christmas finale</span>
-        </span>
-      </button>
+      <div class="featured-cards">
+        <button class="day-card epiphany-card" type="button" data-day="12" aria-pressed="false" aria-controls="day-details">
+          <span class="epiphany-icon" aria-hidden="true">🌟</span>
+          <span class="epiphany-copy">
+            <span class="day-number">Day 13 · January 6</span>
+            <span class="epiphany-title">Epiphany</span>
+            <span class="epiphany-subtitle">The Three Kings arrive — a shining Christmas finale</span>
+          </span>
+        </button>
+        <button class="day-card rewards-card" id="rewards-button" type="button" aria-pressed="false" aria-controls="day-details">
+          <span class="epiphany-icon" aria-hidden="true">🎁</span>
+          <span class="epiphany-copy">
+            <span class="day-number">Your rewards</span>
+            <span class="epiphany-title">Unlock your surprises</span>
+            <span class="epiphany-subtitle">Solve each day's puzzle to reveal its reward</span>
+          </span>
+        </button>
+      </div>
 
       <section class="day-details" id="day-details" aria-live="polite" aria-atomic="true">
         <h2 id="detail-title">Your Christmas story starts here</h2>
         <p id="detail-copy">Choose any day above to discover its place in the season. The twelve days begin on Christmas Day and lead up to Epiphany.</p>
+        <ol class="reward-list" id="reward-list" hidden></ol>
       </section>
       <p class="footnote">The twelve days traditionally run from December 25 through January 5; Epiphany is celebrated on January 6.</p>
     </main>
   </div>
 
+  <script src="puzzle-rewards.js"></script>
   <script src="12-days.js"></script>
 </body>
 </html>

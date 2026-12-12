@@ -201,13 +201,21 @@ button {
     .day-name { display: block; font-size: 1rem; font-weight: 700; }
     .day-date { display: block; margin-top: 5px; color: #64736a; font: 0.8rem/1.3 Arial, sans-serif; }
 
-    .epiphany-card {
+    .featured-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .epiphany-card, .rewards-card {
       display: flex;
       min-height: 116px;
       align-items: center;
       justify-content: center;
       gap: 20px;
-      margin-top: 20px;
+      width: 100%;
+      min-width: 0;
       padding: 18px 24px;
       border: 2px solid var(--gold);
       border-radius: 20px;
@@ -217,17 +225,26 @@ button {
       text-align: left;
     }
 
-    .epiphany-card:hover, .epiphany-card:focus-visible {
+    .rewards-card {
+      border-color: rgb(18 61 50 / 18%);
+      color: var(--forest);
+      background: rgb(255 250 240 / 94%);
+    }
+
+    .epiphany-card:hover, .epiphany-card:focus-visible,
+    .rewards-card:hover, .rewards-card:focus-visible {
       border-color: #f4d893;
       box-shadow: 0 12px 26px rgb(26 53 40 / 25%);
     }
 
-    .epiphany-card[aria-pressed="true"] { outline: 3px solid var(--berry); outline-offset: 3px; }
+    .epiphany-card[aria-pressed="true"], .rewards-card[aria-pressed="true"] { outline: 3px solid var(--berry); outline-offset: 3px; }
     .epiphany-icon { font-size: 3.2rem; line-height: 1; }
     .epiphany-copy { display: block; }
     .epiphany-copy .day-number { color: #f4d893; }
+    .rewards-card .epiphany-copy .day-number { color: var(--berry); }
     .epiphany-title { display: block; margin: 3px 0; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 700; }
     .epiphany-subtitle { display: block; color: #e5eee4; font: 0.9rem/1.4 Arial, sans-serif; }
+    .rewards-card .epiphany-subtitle { color: #4a5d50; }
 
     .day-details {
       min-height: 118px;
@@ -241,6 +258,9 @@ button {
 
     .day-details h2 { margin: 0 0 7px; color: var(--forest); font-size: 1.3rem; }
     .day-details p { margin: 0; color: #4a5d50; font: 1rem/1.55 Arial, sans-serif; }
+    .reward-list { display: grid; gap: 10px; margin: 16px 0 0; padding-left: 24px; color: #4a5d50; font: 1rem/1.55 Arial, sans-serif; }
+    .reward-list li { padding-left: 4px; }
+    .reward-list strong { color: var(--forest); }
 
     .footnote {
       margin: 22px 0 0;
@@ -472,7 +492,8 @@ button {
       .intro { font-size: 1rem; }
       .hero-photo { width: 126px; }
       .days-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .epiphany-card { gap: 12px; padding: 16px; }
+      .featured-cards { grid-template-columns: 1fr; }
+      .epiphany-card, .rewards-card { gap: 12px; padding: 16px; }
       .epiphany-icon { font-size: 2.6rem; }
       .day-details { padding: 17px; }
       .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
