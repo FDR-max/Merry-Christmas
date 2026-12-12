@@ -1,0 +1,47 @@
+(() => {
+  const grid = document.getElementById("reward-grid");
+  const status = document.getElementById("reward-status");
+  const unlockedDays = new Set();
+
+  try {
+    for (let day = 1; day <= 12; day += 1) {
+      if (window.localStorage.getItem(`merry-christmas-puzzle-reward-${day}`) === "true") {
+        unlockedDays.add(day);
+      }
+    }
+    status.textContent = "Unlocked presents are saved in this browser.";
+  } catch (error) {
+    console.error("Unable to read saved puzzle rewards.", error);
+    unlockedDays.clear();
+    status.textContent = "This browser couldn't access saved rewards. Enable site storage to view unlocked presents.";
+  }
+
+  for (let day = 1; day <= 12; day += 1) {
+    const unlocked = unlockedDays.has(day);
+    const card = document.createElement("li");
+    card.className = `reward-card reward-card--${unlocked ? "unlocked" : "locked"}`;
+
+    const heading = document.createElement("h2");
+    heading.textContent = `Day ${day}`;
+
+    const present = document.createElement("div");
+    present.className = "present";
+    present.setAttribute("aria-hidden", "true");
+    const bow = document.createElement("span");
+    bow.className = "present-bow";
+    const lid = document.createElement("span");
+    lid.className = "present-lid";
+    const body = document.createElement("span");
+    body.className = "present-body";
+    present.append(bow, lid, body);
+
+    const message = document.createElement("p");
+    message.className = unlocked ? "reward-message" : "reward-locked-message";
+    message.textContent = unlocked
+      ? window.christmasRewards[day - 1]
+      : `Solve Day ${day}'s puzzle to open this present.`;
+
+    card.append(heading, present, message);
+    grid.append(card);
+  }
+})();
