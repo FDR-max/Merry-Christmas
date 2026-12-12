@@ -41,6 +41,15 @@ p {
     text-align: left;
 }
 
+.home-message {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 12px clamp(12px, 2vw, 24px);
+    border-left: 1px solid rgb(231 189 105 / 70%);
+    border-right: 1px solid rgb(231 189 105 / 70%);
+    border-radius: 12px;
+}
+
 button {
     padding: 10px 20px;
     font-size: 20px;
