@@ -35,18 +35,18 @@
   ];
   // Edit these lines to customize the second popup message for each day.
   const celebrationExtraMessages = [
-    "May your Christmas be full of little joys!",
-    "Wishing you a day filled with love and kindness!",
-    "Keep sharing your lovely Christmas cheer!",
-    "May your day be bright with song and laughter!",
-    "Here's to happy memories made together!",
-    "Hope something wonderful makes you smile today!",
-    "Wishing you a peaceful and hopeful day!",
-    "May the new year bring you many good things!",
-    "Enjoy a cozy moment and a festive treat!",
-    "Stay warm and keep the Christmas spirit glowing!",
-    "May a little kindness make someone's day!",
-    "Wishing you a bright and beautiful Epiphany!"
+    "Movie date, your choice of food and movie",
+    "Full 'say anything' vent",
+    "Back massage on me, for however long you decide",
+    "Hours of cuddles in a bed of your choosing",
+    "A day of no decisions, let me take care of you",
+    "Let's make some biscuits together",
+    "A dog walk with either or both dogs",
+    "A lunch date on me, your choice of cafe or restaurant",
+    "Go shopping in my wardrobe, entitled to one piece of clothing",
+    "A day of matching outfits, your choice of clothing",
+    "A day of shopping, for you, spennding my money.",
+    "A complete 'YES DAY' doing anything you decide, when and where."
   ];
   let celebrationShown = false;
   const showCelebration = () => {
