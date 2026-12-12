@@ -31,9 +31,10 @@
     bow.className = "present-bow";
     const lid = document.createElement("span");
     lid.className = "present-lid";
+    lid.append(bow);
     const body = document.createElement("span");
     body.className = "present-body";
-    present.append(bow, lid, body);
+    present.append(lid, body);
 
     const message = document.createElement("p");
     message.className = unlocked ? "reward-message" : "reward-locked-message";

@@ -329,8 +329,8 @@ button {
     .present-bow {
       position: absolute;
       z-index: 3;
-      top: 20px;
-      left: 45px;
+      top: -18px;
+      left: calc(50% - 18px);
       width: 36px;
       height: 20px;
     }
@@ -348,7 +348,6 @@ button {
     .present-bow::before { left: 0; transform: rotate(25deg); }
     .present-bow::after { right: 0; transform: scaleX(-1) rotate(25deg); }
     .reward-card--unlocked .present-lid { top: 5px; transform: translate(17px, -7px) rotate(24deg); }
-    .reward-card--unlocked .present-bow { transform: translate(12px, -7px) rotate(20deg); }
     .reward-card--unlocked .present-body { box-shadow: 0 -25px 0 -19px #fff3d4, inset 0 -7px 0 rgb(83 28 31 / 12%); }
 
     .footnote {
