@@ -33,21 +33,7 @@
     "Eleven pipers piping a tune for your clever solve!",
     "The final verse is complete - what a joyful Christmas finale!"
   ];
-  // Edit these lines to customize the second popup message for each day.
-  const celebrationExtraMessages = [
-    "Movie date, your choice of food and movie",
-    "Full 'say anything' vent",
-    "Back massage on me, for however long you decide",
-    "Hours of cuddles in a bed of your choosing",
-    "A day of no decisions, let me take care of you",
-    "Let's make some biscuits together",
-    "A dog walk with either or both dogs",
-    "A lunch date on me, your choice of cafe or restaurant",
-    "Go shopping in my wardrobe, entitled to one piece of clothing",
-    "A day of matching outfits, your choice of clothing",
-    "A day of shopping, for you, spennding my money.",
-    "A complete 'YES DAY' doing anything you decide, when and where."
-  ];
+  const celebrationExtraMessages = window.christmasRewards;
   let celebrationShown = false;
   const showCelebration = () => {
     if (celebrationShown) return;
@@ -95,7 +81,18 @@
   };
   const report = (correct, success, retry = "Not quite - give it another try.") => {
     feedback.textContent = correct ? success : retry;
-    if (correct) showCelebration();
+    if (correct) {
+      try {
+        window.localStorage.setItem(
+          `merry-christmas-puzzle-reward-${day}`,
+          "true"
+        );
+      } catch (error) {
+        console.error("Unable to save the completed puzzle reward.", error);
+        feedback.textContent = `${success} Your reward may not be saved on this browser.`;
+      }
+      showCelebration();
+    }
   };
   const answer = (value, expected, success, accepted = []) => {
     const guess = normalize(value);
