@@ -45,4 +45,29 @@
     card.append(heading, present, message);
     grid.append(card);
   }
+
+  const epiphanyCard = document.createElement("li");
+  epiphanyCard.className = "reward-card reward-card--epiphany reward-card--unlocked";
+
+  const epiphanyHeading = document.createElement("h2");
+  epiphanyHeading.textContent = "Day 13 · Epiphany";
+
+  const epiphanyPresent = document.createElement("div");
+  epiphanyPresent.className = "present";
+  epiphanyPresent.setAttribute("aria-hidden", "true");
+  const epiphanyBow = document.createElement("span");
+  epiphanyBow.className = "present-bow";
+  const epiphanyLid = document.createElement("span");
+  epiphanyLid.className = "present-lid";
+  epiphanyLid.append(epiphanyBow);
+  const epiphanyBody = document.createElement("span");
+  epiphanyBody.className = "present-body";
+  epiphanyPresent.append(epiphanyLid, epiphanyBody);
+
+  const epiphanyMessage = document.createElement("p");
+  epiphanyMessage.className = "reward-message";
+  epiphanyMessage.textContent = window.christmasRewards[12];
+
+  epiphanyCard.append(epiphanyHeading, epiphanyPresent, epiphanyMessage);
+  grid.append(epiphanyCard);
 })();

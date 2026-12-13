@@ -11,5 +11,6 @@ window.christmasRewards = [
   "Go shopping in my wardrobe, entitled to one piece of clothing",
   "A day of matching outfits, your choice of clothing",
   "A day of shopping, for you, spennding my money.",
-  "I become your personal chef for the day"
+  "I become your personal chef for the day",
+  "A complete YES DAY, this can be planned in advance"
 ];
