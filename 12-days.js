@@ -47,6 +47,13 @@ document.querySelectorAll("button.day-card[data-day]").forEach((button) => {
     document.querySelectorAll("button.day-card[data-day]").forEach((card) => {
       card.setAttribute("aria-pressed", String(card === button));
     });
+    if (Number(button.dataset.day) === 12) {
+      try {
+        window.localStorage.setItem("merry-christmas-epiphany-opened", "true");
+      } catch (error) {
+        console.error("Unable to save the opened Epiphany present.", error);
+      }
+    }
     title.textContent = `Day ${Number(button.dataset.day) + 1}: ${day.name}`;
     copy.textContent = `${day.date} — ${day.note}`;
   });

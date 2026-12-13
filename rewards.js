@@ -2,6 +2,7 @@
   const grid = document.getElementById("reward-grid");
   const status = document.getElementById("reward-status");
   const unlockedDays = new Set();
+  let epiphanyOpened = false;
 
   try {
     for (let day = 1; day <= 12; day += 1) {
@@ -9,6 +10,7 @@
         unlockedDays.add(day);
       }
     }
+    epiphanyOpened = window.localStorage.getItem("merry-christmas-epiphany-opened") === "true";
     status.textContent = "Unlocked presents are saved in this browser.";
   } catch (error) {
     console.error("Unable to read saved puzzle rewards.", error);
@@ -47,7 +49,7 @@
   }
 
   const epiphanyCard = document.createElement("li");
-  epiphanyCard.className = "reward-card reward-card--epiphany reward-card--unlocked";
+  epiphanyCard.className = `reward-card reward-card--epiphany reward-card--${epiphanyOpened ? "unlocked" : "locked"}`;
 
   const epiphanyHeading = document.createElement("h2");
   epiphanyHeading.textContent = "Day 13 · Epiphany";
@@ -65,8 +67,10 @@
   epiphanyPresent.append(epiphanyLid, epiphanyBody);
 
   const epiphanyMessage = document.createElement("p");
-  epiphanyMessage.className = "reward-message";
-  epiphanyMessage.textContent = window.christmasRewards[12];
+  epiphanyMessage.className = epiphanyOpened ? "reward-message" : "reward-locked-message";
+  epiphanyMessage.textContent = epiphanyOpened
+    ? window.christmasRewards[12]
+    : "Press the Epiphany button to open this special present.";
 
   epiphanyCard.append(epiphanyHeading, epiphanyPresent, epiphanyMessage);
   grid.append(epiphanyCard);
