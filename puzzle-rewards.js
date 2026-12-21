@@ -1,7 +1,7 @@
 // Edit these lines to customize each day's popup reward.
 window.christmasRewards = [
   "Movie date, your choice of food and movie",
-  "Full 'say anything' vent",
+  "Full 'say anything' vent, say anything on your mind",
   "Back massage on me, for however long you decide",
   "Hours of cuddles in a bed of your choosing",
   "A day of no decisions, let me take care of you",
